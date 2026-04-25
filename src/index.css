@@ -1,0 +1,173 @@
+﻿@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --app-fg: #111111;
+    --muted-fg: #6f6f6f;
+    --surface: #ffffff;
+    --surface-soft: #f8f4ec;
+    --surface-border: rgba(17, 17, 17, 0.12);
+    --surface-shadow: 0 25px 60px rgba(17, 17, 17, 0.15);
+    --outline-border: rgba(17, 17, 17, 0.85);
+    --outline-fg: #111111;
+    --outline-hover-bg: #111111;
+    --outline-hover-fg: #ffffff;
+  }
+
+  html.theme-noir {
+    --app-fg: #f1ebdf;
+    --muted-fg: #c8bfae;
+    --surface: #151515;
+    --surface-soft: #111111;
+    --surface-border: rgba(241, 235, 223, 0.22);
+    --surface-shadow: 0 30px 64px rgba(0, 0, 0, 0.55);
+    --outline-border: rgba(241, 235, 223, 0.62);
+    --outline-fg: #f1ebdf;
+    --outline-hover-bg: #f1ebdf;
+    --outline-hover-fg: #111111;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ivory font-sans antialiased;
+    background-image: radial-gradient(circle at 20% 15%, rgba(214, 185, 140, 0.18), transparent 34%),
+      radial-gradient(circle at 80% 0%, rgba(17, 17, 17, 0.05), transparent 28%);
+    color: var(--app-fg);
+    transition: background-color 260ms ease, color 260ms ease, background-image 260ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif tracking-wide;
+  }
+
+  ::selection {
+    @apply bg-champagne text-noir;
+  }
+}
+
+@layer components {
+  .app-shell {
+    color: var(--app-fg);
+    transition: color 260ms ease;
+  }
+
+  .luxury-container {
+    @apply mx-auto w-full max-w-7xl px-5 md:px-8 lg:px-12;
+  }
+
+  .label-text {
+    @apply text-xs uppercase tracking-[0.35em];
+    color: var(--muted-fg);
+  }
+
+  .theme-muted {
+    color: var(--muted-fg);
+  }
+
+  .site-nav {
+    @apply fixed left-0 top-0 z-50 w-full border-b backdrop-blur-md;
+    background-color: rgba(17, 17, 17, 0.72);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .site-nav-panel {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: rgba(17, 17, 17, 0.95);
+  }
+
+  .site-footer {
+    @apply py-14;
+    color: #f5f0e7;
+    background: linear-gradient(160deg, #0f0f0f 0%, #141414 100%);
+  }
+
+  .surface-card {
+    background-color: var(--surface);
+    border: 1px solid var(--surface-border);
+    box-shadow: var(--surface-shadow);
+  }
+
+  .surface-soft {
+    background-color: var(--surface-soft);
+    border: 1px solid var(--surface-border);
+  }
+
+  .form-field {
+    width: 100%;
+    border: 1px solid var(--surface-border);
+    background-color: var(--surface);
+    color: var(--app-fg);
+    transition: border-color 220ms ease, box-shadow 220ms ease;
+  }
+
+  .form-field::placeholder {
+    color: var(--muted-fg);
+  }
+
+  .form-field:focus {
+    border-color: #d6b98c;
+    box-shadow: 0 0 0 2px rgba(214, 185, 140, 0.2);
+  }
+
+  .cta-shell {
+    @apply py-20 text-white;
+    background: linear-gradient(120deg, #0e0e0e 0%, #161616 100%);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center border border-champagne bg-champagne px-7 py-3 text-xs font-semibold uppercase tracking-[0.25em] text-noir transition duration-300 hover:-translate-y-0.5 hover:bg-[#e6cb9f];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center border border-white/70 px-7 py-3 text-xs font-semibold uppercase tracking-[0.25em] text-white transition duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-noir;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-7 py-3 text-xs font-semibold uppercase tracking-[0.25em] transition duration-300 hover:-translate-y-0.5;
+    border: 1px solid var(--outline-border);
+    color: var(--outline-fg);
+  }
+
+  .btn-outline:hover {
+    background-color: var(--outline-hover-bg);
+    color: var(--outline-hover-fg);
+  }
+}
+
+/* Noir mode */
+html.theme-noir body {
+  background-color: #0b0b0b;
+  background-image: radial-gradient(circle at 20% 15%, rgba(214, 185, 140, 0.12), transparent 34%),
+    radial-gradient(circle at 80% 0%, rgba(255, 255, 255, 0.07), transparent 28%);
+  color: var(--app-fg);
+}
+
+html.theme-noir .bg-ivory {
+  background-color: #0b0b0b !important;
+}
+
+html.theme-noir .site-nav {
+  background-color: rgba(7, 7, 7, 0.82);
+  border-color: rgba(241, 235, 223, 0.18);
+}
+
+html.theme-noir .site-nav-panel {
+  border-top-color: rgba(241, 235, 223, 0.18);
+  background-color: rgba(9, 9, 9, 0.95);
+}
+
+html.theme-noir .site-footer {
+  background: linear-gradient(160deg, #080808 0%, #111111 100%);
+}
